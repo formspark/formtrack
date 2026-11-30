@@ -190,7 +190,6 @@ describe("registerPoller", () => {
         history.replaceState(null, "", "/?utm_source=google");
         const poller = registerPoller();
 
-        // No form yet -- nothing injected.
         expect(document.querySelector("[name='utm_source']")).toBeNull();
 
         document.body.innerHTML = `<form data-formtrack></form>`;
@@ -235,9 +234,6 @@ describe("registerPoller", () => {
       expect(initial.length).toBe(1);
 
       history.replaceState(null, "", "/?utm_source=bing");
-      // The poller's setInterval would fire after 5s; here we just confirm
-      // that calling again would update, not duplicate. We re-trigger by
-      // dispatching a fresh poller call after unregister.
       poller?.unregister();
       window.__FORMTRACK_POLLER__ = undefined;
       const second = registerPoller();
