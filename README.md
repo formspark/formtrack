@@ -9,15 +9,13 @@
 </p>
 
 <p align="center">
-    Sponsored by <a href="https://formspark.io">Formspark</a>, the simple & powerful form solution for developers.
+    Sponsored by <a href="https://formspark.io">Formspark</a>.
 </p>
 
 ## About
 
 Marketers use UTM parameters to track the effectiveness of online campaigns across traffic sources and publishing media.
 The parameters identify the campaign that drives traffic to a specific website and can be parsed by analytics tools and used to populate reports.
-
-Copying these parameters and injecting them into your form submissions manually is tedious and error-prone, so we built Formtrack to automate this process.
 
 ## Installation & usage
 
@@ -54,15 +52,13 @@ import "@formspark/formtrack";
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
 | ref          | Identifies which site sent the traffic. Not an official UTM parameter.                                                                                                 | ref=producthunt                              |
 | referrer     | Identifies which site sent the traffic. Not an official UTM parameter.                                                                                                 | referrer=producthunt                         |
-| utm_source   | Identifies which site sent the traffic. This is a required parameter.                                                                                                  | utm_source=google                            |
+| utm_source   | Identifies which site sent the traffic.                                                                                                  | utm_source=google                            |
 | utm_medium   | Identifies what type of link was used, such as cost per click or email.                                                                                                | utm_medium=cpc                               |
 | utm_campaign | Identifies a specific product promotion or strategic campaign.                                                                                                         | utm_campaign=spring_sale                     |
 | utm_term     | Identifies search terms.                                                                                                                                               | utm_term=running+shoes                       |
 | utm_content  | Identifies what specifically was clicked to bring the user to the site, such as a banner ad or a text link. It is often used for A/B testing and content-targeted ads. | utm_content=logolink or utm_content=textlink |
 
 ## Custom parameters
-
-You have the flexibility to define a list of custom parameters.
 
 Include a `data-formtrack-params` attribute on your form element and populate it with a comma-separated list of the desired parameters.
 
