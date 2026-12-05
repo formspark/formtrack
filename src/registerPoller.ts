@@ -17,34 +17,38 @@ const ID_PREFIX = "formtrack_";
 
 const POLL_INTERVAL = 5 * 1000;
 
+const customParameterNames = (formElement: HTMLFormElement): string[] =>
+  (formElement.getAttribute(CUSTOM_PARAMETERS_ATTRIBUTE) ?? "")
+    .split(",")
+    .map((name) => name.trim())
+    .filter((name) => name.length > 0);
+
 const registerPoller = () => {
   if (typeof document !== "undefined" && !window.__FORMTRACK_POLLER__) {
     window.__FORMTRACK_POLLER__ = true;
 
     const poll = () => {
       const searchParameters = new URLSearchParams(window.location.search);
-      const forms = document.querySelectorAll(`form[${FORM_ATTRIBUTE}]`);
+      const forms = Array.from(document.forms).filter((form) =>
+        form.hasAttribute(FORM_ATTRIBUTE),
+      );
 
-      forms.forEach((element) => {
-        const formElement = element as HTMLFormElement;
-
-        const customParameterNames = (
-          formElement.getAttribute(CUSTOM_PARAMETERS_ATTRIBUTE) || ""
-        )
-          .split(",")
-          .map((string) => string.trim())
-          .filter((string) => string.length > 0);
-
-        [...PARAMETER_NAMES, ...customParameterNames].forEach(
-          (parameterName) => {
-            const id = `${ID_PREFIX}${parameterName}`;
-            const name = parameterName;
-            const value = searchParameters.get(parameterName);
-            if (value) {
-              appendOrUpdateInput({ formElement, id, name, value });
-            }
-          },
-        );
+      forms.forEach((formElement) => {
+        const names = [
+          ...PARAMETER_NAMES,
+          ...customParameterNames(formElement),
+        ];
+        names.forEach((name) => {
+          const value = searchParameters.get(name);
+          if (value) {
+            appendOrUpdateInput({
+              formElement,
+              id: `${ID_PREFIX}${name}`,
+              name,
+              value,
+            });
+          }
+        });
       });
     };
 
